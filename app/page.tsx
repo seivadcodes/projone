@@ -256,6 +256,7 @@ export default function CareersPage() {
     coverLetter: "",
     cvFile: null as File | null,
   });
+  const [certified, setCertified] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState("");
 
@@ -284,7 +285,7 @@ export default function CareersPage() {
     e.preventDefault();
     setFormError("");
 
-    // Basic validation (no ID number required)
+    // Basic validation
     if (
       !formData.fullName ||
       !formData.email ||
@@ -300,6 +301,10 @@ export default function CareersPage() {
       setFormError("Please upload your CV (PDF or DOCX).");
       return;
     }
+    if (!certified) {
+      setFormError("You must certify the accuracy of your information and consent to background checks.");
+      return;
+    }
 
     // In a real app, POST to API endpoint
     // Simulate success
@@ -313,6 +318,7 @@ export default function CareersPage() {
       coverLetter: "",
       cvFile: null,
     });
+    setCertified(false);
   };
 
   return (
@@ -695,18 +701,44 @@ export default function CareersPage() {
               )}
             </div>
 
-            {/* Submit */}
+            {/* Certification Checkbox */}
+            <div className="mt-8">
+              <label className="flex items-start space-x-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={certified}
+                  onChange={(e) => setCertified(e.target.checked)}
+                  className="mt-1 h-4 w-4 text-green-700 border-gray-300 rounded focus:ring-green-600"
+                />
+                <span className="text-sm text-gray-700">
+                  I certify that all information provided is accurate and verifiable.
+                  I consent to background checks, reference verification, and
+                  processing of my personal data in accordance with the Kenya Data
+                  Protection Act (2019). *
+                </span>
+              </label>
+            </div>
+
+            {/* Submit Button */}
             <div className="mt-8">
               <button
                 type="submit"
                 className="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-3 px-6 rounded-md transition-colors text-lg"
               >
-                Submit Application
+                Submit Official Application
               </button>
               <p className="text-xs text-gray-400 mt-3 text-center">
                 By submitting, you agree to JamboMart’s privacy policy and
                 consent to the processing of your personal data for recruitment
                 purposes.
+              </p>
+            </div>
+
+            {/* Response timeline note */}
+            <div className="mt-6 text-center text-sm text-gray-500 border-t pt-4">
+              <p>
+                <span className="font-semibold text-gray-600">Response timeline:</span>{" "}
+                5–10 working days. Do not contact HR for status updates.
               </p>
             </div>
           </form>
